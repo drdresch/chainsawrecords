@@ -1,0 +1,263 @@
+/* Use the original font stack, with a local fallback for other devices. */
+@font-face {
+  font-family: "Comic Neue";
+  src: url("fonts/ComicNeue-Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("fonts/ComicNeue-Bold.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --paper: #fff9ee;
+  --yellow: #ffdf66;
+  --ink: #210913;
+  --blue: #173b91;
+  --line: 1px solid #ffdbeb55;
+  --gap: clamp(16px, 2vw, 32px);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  background: #400018 url("images/1996-safety-pins.jpg") repeat;
+  color: var(--paper);
+  font: 18px/1.45 "Comic Sans MS", "Comic Sans", "Chalkboard SE", Chalkboard, "Comic Neue", sans-serif;
+  margin: 0;
+}
+button, input { color: inherit; font: inherit }
+button { cursor: pointer; padding: 0; border: 0; background: none; font-weight: bold }
+a { color: inherit; text-underline-offset: 4px }
+a:hover, button:hover { color: var(--yellow) }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px }
+img { display: block; width: 100%; height: auto }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+h1, h2, h3, p { margin: 0 }
+h1, h2 { line-height: 1.12; letter-spacing: -.045em; text-wrap: balance }
+h1 { font-size: clamp(2rem, 4vw, 3.7rem) }
+h2 { font-size: clamp(1.7rem, 3vw, 2.5rem) }
+.wrap { width: min(92%, 1480px); margin-inline: auto }
+.skip { position: absolute; top: -200px; background: var(--ink); padding: 8px }
+.skip:focus { top: 10px; left: 10px; z-index: 1 }
+header, nav, nav a, .heading, .tools, #filters, #view, .vendor, footer, .bar, .actions, .shops {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header, .heading, .tools, .vendor, footer { justify-content: space-between }
+header { padding-block: 21px; border-bottom: var(--line); flex-wrap: wrap }
+.brand { width: clamp(160px, 22vw, 300px) }
+.brand img { filter: invert(1) }
+nav { gap: clamp(16px, 3vw, 46px); font-size: 1.12em }
+nav a { min-height: 44px; gap: 7px; position: relative; text-decoration: none; font-weight: bold }
+nav [aria-current] { color: var(--yellow) }
+nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto -5% 1px;
+  height: 5px;
+  background: currentColor;
+  transform: rotate(-3deg);
+  clip-path: polygon(0 50%, 23% 0, 100% 10%, 94% 60%, 7% 100%);
+}
+main { padding-block: clamp(24px, 2.5vw, 42px) }
+footer { border-top: var(--line); padding: 22px 0; font-size: .9em; flex-wrap: wrap }
+footer a { padding: 10px 0 }
+
+/* Catalog controls */
+.search { position: relative; width: min(34%, 390px); color: var(--ink) }
+.search svg { position: absolute; top: 50%; left: 13px; transform: translateY(-50%) }
+.search input {
+  background: var(--paper);
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px 9px 43px;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 3px 3px var(--ink);
+}
+.search input::placeholder { color: #614752; opacity: 1 }
+.tools { margin: 17px 0 22px; flex-wrap: wrap }
+#filters { gap: clamp(3px, .9vw, 14px); flex-wrap: wrap }
+#filters button { min-height: 44px; padding-inline: 12px; position: relative }
+#filters [aria-pressed=true] { color: var(--ink) }
+#filters [aria-pressed=true]::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  background: var(--yellow);
+  transform: rotate(-2deg);
+  clip-path: polygon(1% 0, 99% 3%, 97% 22%, 100% 30%, 98% 98%, 0 100%, 2% 73%, 0 55%);
+  z-index: -1;
+}
+#view { gap: 0 }
+#view button { display: grid; place-items: center; width: 44px; height: 44px; border: var(--line) }
+#view button + button { border-left: 0 }
+#view [aria-pressed=true] { background: var(--paper); color: var(--ink) }
+.results { margin: -8px 0 16px; font-size: .95em }
+#reset { margin-left: 16px; color: var(--yellow); text-decoration: underline; min-height: 44px }
+
+/* Keep the original 4:3 scans intact. */
+.wall, .products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px var(--gap);
+}
+.tile {
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  line-height: 1.2;
+  gap: 19px 10px;
+  font-size: 1rem;
+}
+.art { grid-column: 1 / -1; position: relative; box-shadow: 4px 5px 0 #21000cb3 }
+.art img, .secret { aspect-ratio: 4/3; object-fit: contain; background: var(--ink) }
+.secret {
+  display: grid;
+  place-items: center;
+  color: var(--yellow);
+  font: bold clamp(60px, 8vw, 125px)/1 Georgia, serif;
+  background: repeating-radial-gradient(circle, #181619 0 2px, #292628 3px 4px);
+}
+.number, .year { font: bold .83rem/1.3 "Courier New", monospace }
+.number {
+  position: absolute;
+  bottom: -7px;
+  left: 9px;
+  padding: 3px 8px;
+  color: var(--ink);
+  background: var(--yellow);
+  transform: rotate(-2deg);
+  box-shadow: 1px 2px 1px #0005;
+}
+article:nth-child(even) .number { transform: rotate(1.5deg) }
+.year { padding-top: 4px; font-weight: normal; color: #ffdfeb }
+.caption { overflow-wrap: anywhere }
+.caption strong, .products strong { display: block; font-size: clamp(1.16rem, 1.55vw, 1.55rem) }
+.caption > span { display: block; margin-top: 4px; color: #ffe7ef; font-size: 1.08em }
+.tile:hover .art { outline: 2px solid var(--yellow) }
+.wall.list { display: block }
+.list .tile {
+  grid-template-columns: 92px 1fr auto;
+  padding: 14px 0;
+  border-top: var(--line);
+  align-items: center;
+  gap: 20px;
+}
+.list .art { grid-column: auto }
+.list .number { font-size: .7rem; left: 2px; padding: 1px 3px; white-space: nowrap }
+.list .secret { font-size: 42px }
+.list .year { padding: 0 }
+
+/* About and merch */
+#about { border-top: var(--line); margin-top: 50px; padding: 46px 0 24px; font-size: 1.15em }
+#about p { margin-top: 14px; max-width: 62ch }
+blockquote { margin: 28px 0; border-left: 4px solid var(--yellow); padding-left: 24px }
+#about a, .vendor a { color: var(--yellow); font-weight: bold }
+.vendor { margin-top: 32px; border-top: var(--line); padding-top: 26px; flex-wrap: wrap }
+.vendor p { margin-top: 8px }
+.vendor a { padding: 10px 0 }
+.products { margin: 20px 0 45px }
+.products img { aspect-ratio: 1; object-fit: contain; background: #fff; margin-bottom: 14px }
+.products a { line-height: 1.25; text-decoration: none }
+
+/* Release details */
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+  width: min(960px, 94vw);
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #100009d9 }
+dialog :focus-visible { outline-color: var(--blue); outline-offset: 1px }
+.bar { position: sticky; top: 0; padding: 6px 12px; background: var(--yellow); gap: 4px; z-index: 1 }
+.bar button { display: grid; place-items: center; width: 44px; height: 44px }
+.bar button:disabled { opacity: .35; cursor: default }
+.bar button:enabled:hover, #close { background: var(--ink); color: var(--paper) }
+#detail-number { margin-inline: 10px auto; font: bold .95rem monospace }
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 30px; overflow-wrap: anywhere }
+.detail > div { min-width: 0 }
+.detail a, .detail button { color: var(--blue); font-weight: bold }
+.detail a:hover, .detail button:hover { color: var(--ink) }
+.actions { justify-content: space-between; flex-wrap: wrap; gap: 0 8px; font-size: .95em }
+.actions > * { display: inline-flex; align-items: center; min-height: 44px }
+#copy { text-decoration: underline; text-underline-offset: 4px }
+#url { width: 100%; color: var(--ink); margin-bottom: 16px }
+#detail-title span { display: block; font-size: .78em; margin-top: 5px; color: var(--blue) }
+.detail p, .shops { margin-top: 14px }
+.format { font: bold .95rem/1.4 monospace }
+.shops { flex-wrap: wrap }
+.shops a { background: var(--yellow); padding: 10px 14px; text-decoration: none }
+.shops a:hover { text-decoration: underline }
+.detail h3 { margin-top: 22px }
+.detail ol { padding-left: 1.65em; margin: 4px 0 0 }
+.detail li { padding: 2px 0 }
+.detail li::marker { color: var(--blue) }
+
+@media (max-width: 980px) {
+  .wall, .products { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .search { width: 40% }
+  .detail { padding: 20px; gap: 20px }
+}
+@media (max-width: 720px) {
+  body { font-size: 17px }
+  header { padding: 15px 0; gap: 8px }
+  .brand { width: 36% }
+  nav { font-size: 1rem; gap: 14px }
+  nav svg { display: none }
+  #catalog { display: grid; grid-template-columns: 1fr auto; gap: 14px 10px }
+  .heading, .tools { display: contents }
+  #heading, #filters, .wall, .results { grid-column: 1 / -1 }
+  .search { width: 100%; min-width: 0 }
+  .search input { font-size: 1rem; min-height: 44px; padding-left: 33px; padding-right: 6px }
+  .search svg { left: 8px; width: 17px }
+  #view { grid-row: 2; grid-column: 2 }
+  #filters { justify-content: space-between; gap: 0; font-size: 1rem }
+  #filters button { padding-inline: clamp(4px, 1.6vw, 12px) }
+  .wall, .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px }
+  .results { margin: -10px 0 0 }
+  .tile { gap: 15px 5px }
+  .caption strong, .products strong { font-size: 1.05rem }
+  .caption > span { font-size: .94rem; margin-top: 3px }
+  .number { font-size: .72rem; left: 5px; padding: 2px 5px }
+  .year { font-size: .71rem; padding-top: 3px }
+  .detail { display: block; padding: 16px }
+  .actions { margin-bottom: 8px }
+  #about { font-size: 1.05em }
+  .vendor { gap: 4px }
+  .vendor p { margin-top: 4px }
+  footer { gap: 5px }
+}
+@media (max-width: 420px) {
+  h1 { font-size: 8.4vw }
+  nav { gap: 11px; font-size: .94rem }
+  #filters { font-size: .92rem }
+  #filters button { padding-inline: 3px }
+  #filters button:first-child { padding-inline: 7px }
+  .wall:not(.list) .year { display: none }
+}
+
+/* Draw the external link mark without relying on a symbol font. */
+.shops a::after, .vendor a[href^="https"]::after, #original::after, #about a::after {
+  content: "";
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-left: .35em;
+  background: currentColor;
+  clip-path: polygon(17% 0, 100% 0, 100% 83%, 86% 83%, 86% 24%, 11% 100%, 0 89%, 76% 14%, 17% 14%);
+}
+.wall .shops { font-size: 1rem; gap: 0 14px; margin: 3px 0 0 }
+.wall .shops a { color: var(--yellow); padding: 12px 0; background: none; text-decoration: underline }
+.list .shops { padding-left: 112px; margin: -12px 0 8px }

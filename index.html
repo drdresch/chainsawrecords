@@ -1,79 +1,588 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><meta name="description" content="Chainsaw Records: records, tapes and zines."><title>Chainsaw Records</title>
-<style>
-:root{color-scheme:light;--ink:#171717;--paper:#f6f5f0;--yellow:#e6cf58}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink)}a{color:inherit}
-header{background:#171717;color:white;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px clamp(20px,4vw,60px)}.brand img{display:block;width:clamp(170px,23vw,300px);height:auto;filter:invert(1)}nav{display:flex;gap:24px;align-items:center}nav a{font-size:.88rem;font-weight:700;text-decoration:none;border-bottom:1px solid transparent}nav a:hover,nav a:focus-visible{border-color:var(--yellow)}
-.intro{padding:30px clamp(20px,4vw,60px);display:flex;align-items:end;justify-content:space-between;gap:20px}.intro h1{font-size:clamp(1.7rem,4vw,3rem);letter-spacing:-.05em;line-height:1;margin:0}.intro p{font-size:.9rem;margin:0;color:#555}
-.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#111}
-.tile{appearance:none;display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border:0;padding:0;margin:0;background:#262626;color:#fff;text-align:left;cursor:pointer;min-width:0}
-.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}.tile.zine img{object-fit:contain;background:#e4cf5c}.tile:hover img{transform:scale(1.035)}
-.tile:focus-visible{outline:4px solid var(--yellow);outline-offset:-4px;z-index:1}.caption{position:absolute;inset:auto 0 0;padding:25px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.84));display:flex;flex-direction:column;line-height:1.2;text-shadow:0 1px 3px #000;font-size:.8rem}.caption strong{font-size:.95rem;margin-top:3px}.secret{display:grid;place-items:center;height:100%;font-size:1.1rem}
-.about{padding:clamp(60px,8vw,110px) clamp(20px,4vw,60px);max-width:1000px}.about h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.05em;line-height:1.05;margin:0 0 26px}.about p{max-width:75ch}
-footer{background:var(--ink);color:white;padding:24px clamp(20px,4vw,60px);font-size:.85rem;display:flex;justify-content:space-between;gap:20px}
-dialog{border:0;padding:0;width:min(940px,calc(100% - 32px));max-height:calc(100% - 32px);background:var(--paper);color:var(--ink);box-shadow:0 10px 50px #0008}dialog::backdrop{background:#000b}.dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--yellow)}.dialog-head span{font-size:.8rem;letter-spacing:.05em;font-weight:700}.close{background:#171717;color:white;border:0;padding:10px 16px;font:inherit;cursor:pointer}.dialog-body{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:30px}.dialog-body img{display:block;width:100%;height:auto;background:#ddd}.dialog-body h2{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;letter-spacing:-.045em;margin:5px 0 10px}.dialog-body h3{font-size:1rem;margin:25px 0 8px}.dialog-body ol{padding-left:1.4em;margin:0}.dialog-body li{padding:2px 0}.dialog-body p{margin:10px 0}.archive-link{display:inline-block;margin-top:24px;font-weight:700}
-@media(max-width:900px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){header{padding:22px 20px}.brand img{width:165px}nav{gap:16px}nav a{font-size:.8rem}.intro{align-items:start;flex-direction:column;padding:27px 20px 24px}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.caption{font-size:.7rem;padding:20px 9px 9px}.caption strong{font-size:.8rem}.dialog-body{display:block;padding:20px}.dialog-body img{margin-bottom:24px}footer{display:block}footer span{display:block;margin-top:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
-
-/* The colors and safety-pin pattern come from the original Chainsaw site. */
-header{background:#400018 url("images/1996-safety-pins.jpg") repeat;color:#fff;padding:25px clamp(20px,4vw,60px);border-bottom:1px solid #7f4057}
-.brand img{width:clamp(195px,28vw,350px)}
-nav a{font-size:.95rem;color:#fff}nav a:hover,nav a:focus-visible{border-color:#f4d465}
-.intro{background:#400018 url("images/1996-safety-pins.jpg") repeat;color:#fff;display:block;padding:clamp(55px,8vw,110px) clamp(20px,5vw,74px) clamp(50px,7vw,90px)}
-.intro h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1;max-width:850px}.intro p{color:#f6dae4;font-size:clamp(1rem,1.5vw,1.15rem);max-width:580px;margin:18px 0 0}
-.intro .browse{display:inline-block;margin-top:25px;padding:11px 18px;background:#f0d765;color:#20111a;text-decoration:none;font-weight:700}
-.section-heading{padding:27px clamp(20px,4vw,60px);display:flex;align-items:baseline;justify-content:space-between;gap:16px;background:#f6f5f0}
-.section-heading h2{font-size:clamp(1.65rem,3.2vw,2.7rem);letter-spacing:-.045em;line-height:1;margin:0}.section-heading p{margin:0;font-size:.9rem;color:#555}
-.about{max-width:none;background:#f5f2ed}.about-inner{max-width:820px}.about h2{margin-bottom:24px}.about-quote{border-left:4px solid #6d2340;padding-left:20px;margin:30px 0;color:#3f2631}
-.old-site{background:#e6d263;padding:45px clamp(20px,4vw,60px);display:flex;justify-content:space-between;align-items:center;gap:24px}.old-site h2{font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:-.04em;margin:0}.old-site p{margin:5px 0 0}.old-site a{display:inline-block;padding:11px 16px;background:#171717;color:white;text-decoration:none;font-weight:700;white-space:nowrap}
-@media(max-width:600px){header{padding:20px}.brand img{width:170px}.intro{padding:60px 20px}.intro h1{font-size:2.6rem}.section-heading{display:block}.section-heading p{margin-top:8px}.old-site{display:block}.old-site a{margin-top:20px}}
-
-.section-heading{background:#26101b;color:#fff}.section-heading p{color:#e0cbd3}.about{background:#26101b;color:#fff}.about-quote{border-color:#e6d263;color:#f5dae3}.old-site{background:#400018;color:#fff;border-top:1px solid #87445d}.old-site a{background:#e6d263;color:#171717}
-
-.section-heading,.about,.old-site{background:#400018 url("images/1996-safety-pins.jpg") repeat;color:#fff}.section-heading p{color:#f6dae4}
-
-.intro{padding-top:20px;padding-bottom:20px}.intro .browse{margin-top:0}
-
-body,button{font-family:"Comic Sans MS","Comic Sans","Chalkboard SE","Chalkboard","Comic Neue",sans-serif}header,nav a,.intro,.intro p,.section-heading,.section-heading p,.about,.about-quote,.old-site,footer{color:#eef4ff}.intro .browse,.old-site a,.dialog-head,.dialog-body{color:#173b91}.caption,.close{color:#f5f8ff}
-</style></head><body>
-<header><a class="brand" href="#top" aria-label="Chainsaw Records home"><img src="images/chainsaw-logo.png" alt="Chainsaw Records"></a><nav aria-label="Main navigation"><a href="#catalog">Catalog</a><a href="#about">About</a><a href="merch.html">Merch</a></nav></header>
-<main id="top">
-<div class="section-heading" id="catalog"><h2>Records, tapes &amp; zines</h2><p>Select a cover for details.<br><a href="merch.html">Chainsaw &amp; Team Dresch merch</a></p></div>
-<div class="wall"><button class="tile zine" type="button" data-id="z" aria-label="Zines"><img src="images/chainsaw-zine-2.jpg" alt="" loading="lazy"><span class="caption"><span>CHAINSAW 1–3.5</span><strong>Zines</strong></span></button>
-<button class="tile " type="button" data-id="4" aria-label="Various Artists: Chainsaw 4"><img src="images/archive-chsw-4.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 4</span><strong>Various Artists · Chainsaw 4</strong></span></button>
-<button class="tile " type="button" data-id="5" aria-label="Secret Release: &nbsp;"><span class="secret">Secret</span><span class="caption"><span>CHSW 5</span><strong>Secret Release</strong></span></button>
-<button class="tile " type="button" data-id="6" aria-label="Frumpies: Frumpies 7″"><img src="images/archive-chsw-6.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 6</span><strong>Frumpies · Frumpies 7″</strong></span></button>
-<button class="tile " type="button" data-id="7" aria-label="Heartless Martin: Tonigh"><img src="images/archive-chsw-7.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 7</span><strong>Heartless Martin · Tonigh</strong></span></button>
-<button class="tile " type="button" data-id="8" aria-label="The Fakes: Real Fiction"><img src="images/archive-chsw-8.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 8</span><strong>The Fakes · Real Fiction</strong></span></button>
-<button class="tile " type="button" data-id="9" aria-label="Excuse Seventeen: Excuse Seventeen"><img src="images/archive-chsw-9.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 9</span><strong>Excuse Seventeen · Excuse Seventeen</strong></span></button>
-<button class="tile " type="button" data-id="10" aria-label="Heavens to Betsy: Direction..."><img src="images/archive-chsw-10.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 10</span><strong>Heavens to Betsy · Direction...</strong></span></button>
-<button class="tile " type="button" data-id="11" aria-label="Team Dresch: Personal Best"><img src="images/archive-chsw-11.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 11</span><strong>Team Dresch · Personal Best</strong></span></button>
-<button class="tile " type="button" data-id="12" aria-label="Sleater-Kinney: Sleater-Kinney"><img src="images/archive-chsw-12.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 12</span><strong>Sleater-Kinney · Sleater-Kinney</strong></span></button>
-<button class="tile " type="button" data-id="13" aria-label="Sleater-Kinney: Call The Doctor"><img src="images/archive-chsw-13.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 13</span><strong>Sleater-Kinney · Call The Doctor</strong></span></button>
-<button class="tile " type="button" data-id="14" aria-label="Kaia: Kaia"><img src="images/archive-chsw-14.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 14</span><strong>Kaia · Kaia</strong></span></button>
-<button class="tile " type="button" data-id="15" aria-label="The Third Sex: Card Carryin'"><img src="images/archive-chsw-15.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 15</span><strong>The Third Sex · Card Carryin'</strong></span></button>
-<button class="tile " type="button" data-id="17" aria-label="Longstocking: Once Upon A Time Called Now"><img src="images/archive-chsw-17.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 17</span><strong>Longstocking · Once Upon A Time Called Now</strong></span></button>
-<button class="tile " type="button" data-id="18" aria-label="Team Dresch: Captain My Captain"><img src="images/archive-chsw-18.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 18</span><strong>Team Dresch · Captain My Captain</strong></span></button>
-<button class="tile " type="button" data-id="19" aria-label="The Need: The Need"><img src="images/archive-chsw-19.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 19</span><strong>The Need · The Need</strong></span></button>
-<button class="tile " type="button" data-id="20" aria-label="The Need: The Need Is Dead"><img src="images/archive-chsw-20.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 20</span><strong>The Need · The Need Is Dead</strong></span></button>
-<button class="tile " type="button" data-id="21" aria-label="The Third Sex: Back To Go"><img src="images/archive-chsw-21.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 21</span><strong>The Third Sex · Back To Go</strong></span></button>
-<button class="tile " type="button" data-id="22" aria-label="No. 2: No Memory"><img src="images/archive-chsw-22.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 22</span><strong>No. 2 · No Memory</strong></span></button>
-<button class="tile " type="button" data-id="23" aria-label="Tracy + The Plastics: Muscler's Guide to Videonics"><img src="images/archive-chsw-23.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 23</span><strong>Tracy + The Plastics · Muscler's Guide to Videonics</strong></span></button>
-<button class="tile " type="button" data-id="25" aria-label="The Infinite Xs: The Infinite Xs"><img src="images/archive-chsw-25.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 25</span><strong>The Infinite Xs · The Infinite Xs</strong></span></button>
-<button class="tile " type="button" data-id="26" aria-label="Tracy + The Plastics: Forever Sucks EP"><img src="images/archive-chsw-26.jpg" alt="" loading="lazy"><span class="caption"><span>CHSW 26</span><strong>Tracy + The Plastics · Forever Sucks EP</strong></span></button></div>
-<section class="about" id="about"><div class="about-inner"><h2>About Chainsaw</h2>
-<p>Chainsaw started as a zine by me and then became a record label. I’m so lucky to have been part of all of it.</p>
-<blockquote class="about-quote"><p>“The bands that are on Chainsaw are bands that I love. That usually ends up meaning they are totally girl and queer positive if not a girl or queer themselves.”</p><p>— Donna, from the OG Chainsaw site</p></blockquote>
-</div></section>
-<section class="old-site" aria-label="The original website"><div><h2>Remember the old site?</h2><p>Visit Chainsaw on the web in 1996.</p></div><a href="https://web.archive.org/web/19961219073437/http://chainsaw.com/">Visit the 1996 site</a></section>
-</main><footer><strong>Chainsaw Records</strong><span>Portland, Oregon</span></footer>
-<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><span id="detail-number"></span><button class="close" type="button">Close</button></div><div class="dialog-body"><div><img id="detail-image" alt=""></div><div><h2 id="detail-title"></h2><p id="detail-format"></p><p id="detail-members"></p><p id="detail-note"></p><div id="track-section"><h3>Tracks</h3><ol id="tracks"></ol></div><a id="original" class="archive-link">View the original release page</a></div></div></dialog>
-<script>
-const DATA={"cards":[{"id":"z","cat":"CHAINSAW 1–3.5","artist":"Zines","title":"","format":"","src":"images/chainsaw-zine-2.jpg"},{"id":"4","cat":"CHSW 4","artist":"Various Artists","title":"Chainsaw 4","format":"Cassette Compilation, 1992","src":"images/archive-chsw-4.jpg"},{"id":"5","cat":"CHSW 5","artist":"Secret Release","title":"&nbsp;","format":"&nbsp;","src":""},{"id":"6","cat":"CHSW 6","artist":"Frumpies","title":"Frumpies 7″","format":"7\", 1993","src":"images/archive-chsw-6.jpg"},{"id":"7","cat":"CHSW 7","artist":"Heartless Martin","title":"Tonigh","format":"Cassette EP, 1993","src":"images/archive-chsw-7.jpg"},{"id":"8","cat":"CHSW 8","artist":"The Fakes","title":"Real Fiction","format":"LP/CD, 1995","src":"images/archive-chsw-8.jpg"},{"id":"9","cat":"CHSW 9","artist":"Excuse Seventeen","title":"Excuse Seventeen","format":"LP/CD, 1995","src":"images/archive-chsw-9.jpg"},{"id":"10","cat":"CHSW 10","artist":"Heavens to Betsy","title":"Direction...","format":"7\", 1994","src":"images/archive-chsw-10.jpg"},{"id":"11","cat":"CHSW 11","artist":"Team Dresch","title":"Personal Best","format":"LP/CD/Cassette, 1995","src":"images/archive-chsw-11.jpg"},{"id":"12","cat":"CHSW 12","artist":"Sleater-Kinney","title":"Sleater-Kinney","format":"LP/CD, 1995","src":"images/archive-chsw-12.jpg"},{"id":"13","cat":"CHSW 13","artist":"Sleater-Kinney","title":"Call The Doctor","format":"LP/CD, 1996","src":"images/archive-chsw-13.jpg"},{"id":"14","cat":"CHSW 14","artist":"Kaia","title":"Kaia","format":"LP/CD, 1996","src":"images/archive-chsw-14.jpg"},{"id":"15","cat":"CHSW 15","artist":"The Third Sex","title":"Card Carryin'","format":"CD, 1996","src":"images/archive-chsw-15.jpg"},{"id":"17","cat":"CHSW 17","artist":"Longstocking","title":"Once Upon A Time Called Now","format":"LP/CD, 1997","src":"images/archive-chsw-17.jpg"},{"id":"18","cat":"CHSW 18","artist":"Team Dresch","title":"Captain My Captain","format":"LP/CD, 1996","src":"images/archive-chsw-18.jpg"},{"id":"19","cat":"CHSW 19","artist":"The Need","title":"The Need","format":"CD, 1997","src":"images/archive-chsw-19.jpg"},{"id":"20","cat":"CHSW 20","artist":"The Need","title":"The Need Is Dead","format":"CD, 2000","src":"images/archive-chsw-20.jpg"},{"id":"21","cat":"CHSW 21","artist":"The Third Sex","title":"Back To Go","format":"CD, 1999","src":"images/archive-chsw-21.jpg"},{"id":"22","cat":"CHSW 22","artist":"No. 2","title":"No Memory","format":"CD, 1999","src":"images/archive-chsw-22.jpg"},{"id":"23","cat":"CHSW 23","artist":"Tracy + The Plastics","title":"Muscler's Guide to Videonics","format":"CD, 2001","src":"images/archive-chsw-23.jpg"},{"id":"25","cat":"CHSW 25","artist":"The Infinite Xs","title":"The Infinite Xs","format":"LP/CD, 2002","src":"images/archive-chsw-25.jpg"},{"id":"26","cat":"CHSW 26","artist":"Tracy + The Plastics","title":"Forever Sucks EP","format":"CD, 2002","src":"images/archive-chsw-26.jpg"}],"details":{"4":["","Some Velvet Sidewalk – Dumb|Frightwig – I Thought I Knew You|Bikini Kill – This Is Not A Test|Gag Order – Episode|Autoclave – Still Here|Duh – Hex|Lois – Press Play and Record|Dumbhead – Good and Plenty|Sky High Style – 1 Song|Spitboy – Motivated by Fear|Tim Green – No. 6|Tsunami – Skinny|Donna – Trains","chainsaw-mixtape"],"6":["Kathi Wilcox, Billy Karren, Molly Neuman, Tobi Vail, and Michelle Orr","A Malice And Discontent|A I Just Wanna Puke On The Stereo|A Do You Wanna Donuts|A Baby Plays For Pritty|B Alien Summer|B Fuck Kitty|B Giveaway Pile","frumpies-frumpies-7"],"7":["Corin Tucker, Becca Albee","You Can’t Break a Broken Heart|The Times (Kerry)|20/20 Vision|Johnny|Movie Theme Song|noise noise noise","the-heartless-martin-tonigh"],"8":["Rachel Carns, Kathleen Hanna, Tim Green, Sue Fox, Tae Won Yu, Angie, Billie Strain, and Phyllis","Competition Fiction|Freak|Humunculus|Burnt Girl|Holly Hobbie Outfit|Pretty Ballerina Pleasure|Secret Weapon|Safety Cuts|Sgt. Fuckerman|Identity Smidentity|No More Scary Moustache Men|Li’l Mommy|Pop Song|Fake Country Song|New Wave Song|Steve Society|Held|Official Hex","the-fakes-real-fiction"],"9":["Carrie Brownstein, Becca Albee, Curtis Phillips","Vanishing Act|Two Faced|Cut And Dry|Hope You Feel Bad|Despise|Carson|Code Red|We’re The Seniors (And We Rule The School)|Imaginary Friend|Groundhog’s Day|Break And Enter","excuse-17-excuse-seventeen"],"10":["Corin Tucker, Tracy Sawyer","Direction|Get Out Of My Head|The Ones|Driving Song","heavens-to-betsy-direction-7"],"11":["Marci Martinez, Donna Dresch, Kaia Kangaroo, Jody Coyote","Fagetarian And Dyke|Hate The Christian Right!|She’s Crushing My Mind|Freewheel|She’s Amazing|Fake Fight|#1 Chance Pirate TV|D.A. Don’t Care|Growing Up In Springfield|Screwing Yer Courage","team-dresch-personal-best"],"12":["Corin Tucker, Carrie Kinney (Carrie Brownstein), Lora MacFarland","Don’t Think You Wanna|The Day I Went Away|A Real Man|Her Again|How To Play Dead|Be Yr Mama|Sold Out|Slow Song|Lora’s Song|The Last Song","sleater-kinney-sleater-kinney"],"13":["Corin Tucker, Carrie Kinney (Carrie Brownstein), Lora MacFarland","Call The Doctor|Hubcap|Little Mouth|Anonymous|Stay Where You Are|Good Things|I Wanna Be Your Joey Ramone|Taking Me Home|Taste Test|My Stuff|I’m Not Waiting|Heart Attack","sleater-kinney-call-the-doctor"],"14":["Kaia, Denk, and Toad","19|Test|Salamander|Madame|16|Hmphh|Statue|Delilah|No Sides|Memory|Julie Of The Wolves|Mudball|Keep Us Empty","kaia-kaia"],"15":["Mr Peyton (Peyton Marshall), Trish Walsh, The Killer","Crazy Glue|Un Deux Trois Cat!|Definition|Blue Room|Bella|Time Bomb|Trouble|Your Good Luck|Miles Per Hour|Roy|Rival|Love In The Basement","the-third-sex-card-carryin"],"17":["David Gomez, Sherri Solinger, Michelle Stevenson, Tamala Poljak","Teenage Angst At 27|Jehu On A Rollercoaster|Passing The Crown|Autobarb|Goddess Pt. 4|Radio Agony|Not A Jerk|Equator|Oscar Nite|Bus","longstocking-once-upon-a-time-called-now"],"18":["Jody, Kaia, Donna, and Melissa","Uncle Phranc|107|My Dirty Hands Are Mined|The Council|Don’t Try Suicide|To The Enemies Of Political Rock|Take On Me|I’m Illegal|Yes I Am Too, But Who Am I Really?|Musical Fanzine|Remember Who You Are","team-dresch-captain-my-captain"],"19":["Rachel Carns, Radio Sloan","Whitewash Cannonball|Jacky The Ripper|Crown|Don’t Touch The Ribbon|Majesty|Rim Me Isabella|Sam|Pony 4 Honey","the-need-the-need"],"20":["Rachel Carns, Radio Sloan","Circuit Side|2-Story Girl|Blew Candy|Vaselina|Dear Diary|Eva Carriere|O Sally How’s It Feel With A Fake Hand?|Dark Sally/Conjuration Against The 7-Liars-In-Wait/Sally Iscariot/Overt|Hellfire|Mona Tinsley","the-need-the-need-is-dead"],"21":["Peyton, Shari, and Trish","Maul 10.09.97|More Than Your Friends|Wonderful Life|At Least I Got Some Cool Clothes|Shiny Thing|Projected Arrival|Second Place|Can’t Save Your Sorbet|Lights Out|Break Me Up|I Spy|Metal Skin|Go Away","the-third-sex-back-to-go"],"22":["Neil Gust, Gilly Ann Hanner, Paul Pulvirenti","Critical Mass|Never Felt Better|Move It Along|So Long|Just Answer The Man|Pop In C|Practicing Your Moves|Pop In A Minor|Nobody’s Satisfied|Parting Kiss","no-2-no-memory","Album features Sam Coomes on bass on “Never Felt Better” and “Nobody’s Satisfied” and he sang backup on “So Long.” Elliott Smith sang backup on “Critical Mass” and “So Long.” Tony Lash played electric piano on “Never Felt Better.” Joanna Bolme and Stef Darensbourg clapped hands on “Critical Mass.”"],"23":["Wynne Greenwood","City|OOO!|Arcade Suicide|Bury The Hair|Untitled|At The Gold + Diamond Center|(We Met The) Queerion|Dio|Ain’t Never Gonna Die|Flim|Bear (Attacking)|The Myth Of The Front","tracy-the-plastics-musclers-guide-to-videonics"],"25":["Jody Bleyle, Tamala Poljak, Whitney Skillkorn, Scotty Walsh","Welcome To The Show|Chosen One|What I Believe|Joanna|Bittersweet|The Body’s Beat|Shoot ‘em In The Foot|A Thousand Ways|No One Else|A Funny Place To Start To Cry|17|Brand New Reconnection","the-infinite-xs-the-infinite-xs"],"26":["Wynne Greenwood","Best Of The 70s, 80s And 90s|Dog|Hey Rubella|Destroyer|My Friends End Parties","tracy-the-plastics-forever-sucks-ep"]}};const modal=document.querySelector('#detail'),q=s=>document.querySelector(s);
-document.querySelectorAll('.tile').forEach(button=>button.addEventListener('click',()=>{
- const card=DATA.cards.find(c=>c.id===button.dataset.id),d=DATA.details[card.id];q('#detail-number').textContent=card.cat;q('#detail-title').textContent=card.artist+(card.title&&card.title!=='&nbsp;'?' · '+card.title:'');q('#detail-format').textContent=card.format==='&nbsp;'?'':card.format;
- const img=q('#detail-image');img.hidden=!card.src;if(card.src){img.src=card.src;img.alt=card.artist+' artwork'}
- q('#detail-members').textContent=d&&d[0]?'Members: '+d[0]:'';q('#detail-note').textContent=d&&d[3]?d[3]:'';q('#track-section').hidden=!d;const list=q('#tracks');list.replaceChildren();if(d)d[1].split('|').forEach(t=>{const li=document.createElement('li');li.textContent=t;list.appendChild(li)});
- const link=q('#original');link.hidden=!d&&card.id!=='z';if(d)link.href='https://web.archive.org/web/20140109004155/http://chainsawrecords.com/'+d[2]+'/';else if(card.id==='z')link.href='https://web.archive.org/web/20131210114935/http://chainsawrecords.com/chainsaw-zine-2/';
- modal.showModal();
-}));q('.close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#400018">
+  <title>Chainsaw Records</title>
+  <meta name="description" content="Records, tapes and zines from Chainsaw Records. Browse the original artwork, track lists and credits, and find reissues and merch.">
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="Chainsaw Records home"><img src="images/chainsaw-logo.png" width="1400" height="467" alt="Chainsaw Records"></a>
+  <nav aria-label="Main navigation">
+    <a href="#catalog" aria-current="page">Catalog</a>
+    <a href="#about">About</a>
+    <a href="merch.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="m8 3-6 3 2 6 3-1v10h10V11l3 1 2-6-6-3c-1 4-7 4-8 0Z"/></svg> Merch</a>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<section id="catalog" aria-labelledby="heading">
+  <div class="heading">
+    <h1 id="heading">Records, tapes &amp; zines</h1>
+    <label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" placeholder="Search the catalog…" aria-label="Search by artist, title, track, member, year or catalog number" autocomplete="off">
+    </label>
+  </div>
+  <div class="tools" hidden>
+    <div id="filters" role="group" aria-label="Filter catalog">
+      <button value="all" aria-pressed="true">All</button>
+      <button value="vinyl" aria-pressed="false">Vinyl</button>
+      <button value="cd" aria-pressed="false">CDs</button>
+      <button value="tape" aria-pressed="false">Tapes</button>
+      <button value="zine" aria-pressed="false">Zines</button>
+      <button value="shop" aria-pressed="false">Shop links</button>
+    </div>
+    <div id="view" role="group" aria-label="Catalog view">
+      <button value="grid" aria-label="Cover view" title="Cover view" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg></button>
+      <button value="list" aria-label="List view" title="List view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg></button>
+    </div>
+  </div>
+  <div class="results" hidden>
+    <span role="status"></span>
+    <button id="reset">Show all</button>
+  </div>
+  <div class="wall">
+    <article data-release="zines" data-formats="zine">
+      <a class="tile" href="https://web.archive.org/web/20131210114935/http://chainsawrecords.com/chainsaw-zine-2/">
+        <span class="art"><img src="images/chainsaw-zine-2.jpg" width="640" height="480" alt=""><span class="number">CHAINSAW 1–3.5</span></span>
+        <span class="caption"><strong>Zines</strong></span>
+      </a>
+    </article>
+    <article data-release="chsw-4" data-formats="tape">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/chainsaw-mixtape/">
+        <span class="art"><img src="images/archive-chsw-4.jpg" width="640" height="480" alt=""><span class="number">CHSW 4</span></span>
+        <span class="caption"><strong>Various Artists</strong><span>Chainsaw 4</span></span><span class="year">1992</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">Cassette Compilation, 1992</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Some Velvet Sidewalk – Dumb</li>
+          <li>Frightwig – I Thought I Knew You</li>
+          <li>Bikini Kill – This Is Not A Test</li>
+          <li>Gag Order – Episode</li>
+          <li>Autoclave – Still Here</li>
+          <li>Duh – Hex</li>
+          <li>Lois – Press Play and Record</li>
+          <li>Dumbhead – Good and Plenty</li>
+          <li>Sky High Style – 1 Song</li>
+          <li>Spitboy – Motivated by Fear</li>
+          <li>Tim Green – No. 6</li>
+          <li>Tsunami – Skinny</li>
+          <li>Donna – Trains</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-5" data-formats="">
+      <button class="tile" disabled>
+        <span class="art"><span class="secret" aria-hidden="true">?</span><span class="number">CHSW 5</span></span>
+        <span class="caption"><strong>Secret Release</strong></span>
+      </button>
+    </article>
+    <article data-release="chsw-6" data-formats="vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/frumpies-frumpies-7/">
+        <span class="art"><img src="images/archive-chsw-6.jpg" width="640" height="480" alt=""><span class="number">CHSW 6</span></span>
+        <span class="caption"><strong>Frumpies</strong><span>Frumpies 7″</span></span><span class="year">1993</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">7″, 1993</p>
+        <p><b>Members</b> Kathi Wilcox, Billy Karren, Molly Neuman, Tobi Vail, and Michelle Orr</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>A Malice And Discontent</li>
+          <li>A I Just Wanna Puke On The Stereo</li>
+          <li>A Do You Wanna Donuts</li>
+          <li>A Baby Plays For Pritty</li>
+          <li>B Alien Summer</li>
+          <li>B Fuck Kitty</li>
+          <li>B Giveaway Pile</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-7" data-formats="tape">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-heartless-martin-tonigh/">
+        <span class="art"><img src="images/archive-chsw-7.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 7</span></span>
+        <span class="caption"><strong>Heartless Martin</strong><span>Tonigh</span></span><span class="year">1993</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">Cassette EP, 1993</p>
+        <p><b>Members</b> Corin Tucker, Becca Albee</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>You Can’t Break a Broken Heart</li>
+          <li>The Times (Kerry)</li>
+          <li>20/20 Vision</li>
+          <li>Johnny</li>
+          <li>Movie Theme Song</li>
+          <li>noise noise noise</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-8" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-fakes-real-fiction/">
+        <span class="art"><img src="images/archive-chsw-8.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 8</span></span>
+        <span class="caption"><strong>The Fakes</strong><span>Real Fiction</span></span><span class="year">1995</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1995</p>
+        <p><b>Members</b> Rachel Carns, Kathleen Hanna, Tim Green, Sue Fox, Tae Won Yu, Angie, Billie Strain, and Phyllis</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Competition Fiction</li>
+          <li>Freak</li>
+          <li>Humunculus</li>
+          <li>Burnt Girl</li>
+          <li>Holly Hobbie Outfit</li>
+          <li>Pretty Ballerina Pleasure</li>
+          <li>Secret Weapon</li>
+          <li>Safety Cuts</li>
+          <li>Sgt. Fuckerman</li>
+          <li>Identity Smidentity</li>
+          <li>No More Scary Moustache Men</li>
+          <li>Li’l Mommy</li>
+          <li>Pop Song</li>
+          <li>Fake Country Song</li>
+          <li>New Wave Song</li>
+          <li>Steve Society</li>
+          <li>Held</li>
+          <li>Official Hex</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-9" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/excuse-17-excuse-seventeen/">
+        <span class="art"><img src="images/archive-chsw-9.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 9</span></span>
+        <span class="caption"><strong>Excuse Seventeen</strong><span>Excuse Seventeen</span></span><span class="year">1995</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1995</p>
+        <p><b>Members</b> Carrie Brownstein, Becca Albee, Curtis Phillips</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Vanishing Act</li>
+          <li>Two Faced</li>
+          <li>Cut And Dry</li>
+          <li>Hope You Feel Bad</li>
+          <li>Despise</li>
+          <li>Carson</li>
+          <li>Code Red</li>
+          <li>We’re The Seniors (And We Rule The School)</li>
+          <li>Imaginary Friend</li>
+          <li>Groundhog’s Day</li>
+          <li>Break And Enter</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-10" data-formats="vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/heavens-to-betsy-direction-7/">
+        <span class="art"><img src="images/archive-chsw-10.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 10</span></span>
+        <span class="caption"><strong>Heavens to Betsy</strong><span>Direction...</span></span><span class="year">1994</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">7″, 1994</p>
+        <p><b>Members</b> Corin Tucker, Tracy Sawyer</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Direction</li>
+          <li>Get Out Of My Head</li>
+          <li>The Ones</li>
+          <li>Driving Song</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-11" data-formats="tape cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/team-dresch-personal-best/">
+        <span class="art"><img src="images/archive-chsw-11.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 11</span></span>
+        <span class="caption"><strong>Team Dresch</strong><span>Personal Best</span></span><span class="year">1995</span>
+      </a>
+      <div class="shops">
+        <a href="https://www.jealousbutcher.com/products/personal-best">Jealous Butcher</a>
+        <a href="https://teamdresch.bandcamp.com/album/personal-best">Bandcamp</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">LP/CD/Cassette, 1995</p>
+        <p><b>Members</b> Marci Martinez, Donna Dresch, Kaia Kangaroo, Jody Coyote</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Fagetarian And Dyke</li>
+          <li>Hate The Christian Right!</li>
+          <li>She’s Crushing My Mind</li>
+          <li>Freewheel</li>
+          <li>She’s Amazing</li>
+          <li>Fake Fight</li>
+          <li>#1 Chance Pirate TV</li>
+          <li>D.A. Don’t Care</li>
+          <li>Growing Up In Springfield</li>
+          <li>Screwing Yer Courage</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-12" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/sleater-kinney-sleater-kinney/">
+        <span class="art"><img src="images/archive-chsw-12.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 12</span></span>
+        <span class="caption"><strong>Sleater-Kinney</strong><span>Sleater-Kinney</span></span><span class="year">1995</span>
+      </a>
+      <div class="shops">
+        <a href="https://megamart.subpop.com/products/sleater-kinney_sleater-kinney">Sub Pop</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1995</p>
+        <p><b>Members</b> Corin Tucker, Carrie Kinney (Carrie Brownstein), Lora MacFarland</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Don’t Think You Wanna</li>
+          <li>The Day I Went Away</li>
+          <li>A Real Man</li>
+          <li>Her Again</li>
+          <li>How To Play Dead</li>
+          <li>Be Yr Mama</li>
+          <li>Sold Out</li>
+          <li>Slow Song</li>
+          <li>Lora’s Song</li>
+          <li>The Last Song</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-13" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/sleater-kinney-call-the-doctor/">
+        <span class="art"><img src="images/archive-chsw-13.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 13</span></span>
+        <span class="caption"><strong>Sleater-Kinney</strong><span>Call The Doctor</span></span><span class="year">1996</span>
+      </a>
+      <div class="shops">
+        <a href="https://megamart.subpop.com/products/sleater-kinney_call-the-doctor">Sub Pop</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1996</p>
+        <p><b>Members</b> Corin Tucker, Carrie Kinney (Carrie Brownstein), Lora MacFarland</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Call The Doctor</li>
+          <li>Hubcap</li>
+          <li>Little Mouth</li>
+          <li>Anonymous</li>
+          <li>Stay Where You Are</li>
+          <li>Good Things</li>
+          <li>I Wanna Be Your Joey Ramone</li>
+          <li>Taking Me Home</li>
+          <li>Taste Test</li>
+          <li>My Stuff</li>
+          <li>I’m Not Waiting</li>
+          <li>Heart Attack</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-14" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/kaia-kaia/">
+        <span class="art"><img src="images/archive-chsw-14.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 14</span></span>
+        <span class="caption"><strong>Kaia</strong><span>Kaia</span></span><span class="year">1996</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1996</p>
+        <p><b>Members</b> Kaia, Denk, and Toad</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>19</li>
+          <li>Test</li>
+          <li>Salamander</li>
+          <li>Madame</li>
+          <li>16</li>
+          <li>Hmphh</li>
+          <li>Statue</li>
+          <li>Delilah</li>
+          <li>No Sides</li>
+          <li>Memory</li>
+          <li>Julie Of The Wolves</li>
+          <li>Mudball</li>
+          <li>Keep Us Empty</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-15" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-third-sex-card-carryin/">
+        <span class="art"><img src="images/archive-chsw-15.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 15</span></span>
+        <span class="caption"><strong>The Third Sex</strong><span>Card Carryin&#x27;</span></span><span class="year">1996</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">CD, 1996</p>
+        <p><b>Members</b> Mr Peyton (Peyton Marshall), Trish Walsh, The Killer</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Crazy Glue</li>
+          <li>Un Deux Trois Cat!</li>
+          <li>Definition</li>
+          <li>Blue Room</li>
+          <li>Bella</li>
+          <li>Time Bomb</li>
+          <li>Trouble</li>
+          <li>Your Good Luck</li>
+          <li>Miles Per Hour</li>
+          <li>Roy</li>
+          <li>Rival</li>
+          <li>Love In The Basement</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-17" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/longstocking-once-upon-a-time-called-now/">
+        <span class="art"><img src="images/archive-chsw-17.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 17</span></span>
+        <span class="caption"><strong>Longstocking</strong><span>Once Upon A Time Called Now</span></span><span class="year">1997</span>
+      </a>
+      <div class="shops">
+        <a href="https://www.jealousbutcher.com/products/once-upon-a-time-called-now">Jealous Butcher</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1997</p>
+        <p><b>Members</b> David Gomez, Sherri Solinger, Michelle Stevenson, Tamala Poljak</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Teenage Angst At 27</li>
+          <li>Jehu On A Rollercoaster</li>
+          <li>Passing The Crown</li>
+          <li>Autobarb</li>
+          <li>Goddess Pt. 4</li>
+          <li>Radio Agony</li>
+          <li>Not A Jerk</li>
+          <li>Equator</li>
+          <li>Oscar Nite</li>
+          <li>Bus</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-18" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/team-dresch-captain-my-captain/">
+        <span class="art"><img src="images/archive-chsw-18.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 18</span></span>
+        <span class="caption"><strong>Team Dresch</strong><span>Captain My Captain</span></span><span class="year">1996</span>
+      </a>
+      <div class="shops">
+        <a href="https://www.jealousbutcher.com/products/captain-my-captain">Jealous Butcher</a>
+        <a href="https://teamdresch.bandcamp.com/album/captain-my-captain">Bandcamp</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 1996</p>
+        <p><b>Members</b> Jody, Kaia, Donna, and Melissa</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Uncle Phranc</li>
+          <li>107</li>
+          <li>My Dirty Hands Are Mined</li>
+          <li>The Council</li>
+          <li>Don’t Try Suicide</li>
+          <li>To The Enemies Of Political Rock</li>
+          <li>Take On Me</li>
+          <li>I’m Illegal</li>
+          <li>Yes I Am Too, But Who Am I Really?</li>
+          <li>Musical Fanzine</li>
+          <li>Remember Who You Are</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-19" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-need-the-need/">
+        <span class="art"><img src="images/archive-chsw-19.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 19</span></span>
+        <span class="caption"><strong>The Need</strong><span>The Need</span></span><span class="year">1997</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">CD, 1997</p>
+        <p><b>Members</b> Rachel Carns, Radio Sloan</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Whitewash Cannonball</li>
+          <li>Jacky The Ripper</li>
+          <li>Crown</li>
+          <li>Don’t Touch The Ribbon</li>
+          <li>Majesty</li>
+          <li>Rim Me Isabella</li>
+          <li>Sam</li>
+          <li>Pony 4 Honey</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-20" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-need-the-need-is-dead/">
+        <span class="art"><img src="images/archive-chsw-20.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 20</span></span>
+        <span class="caption"><strong>The Need</strong><span>The Need Is Dead</span></span><span class="year">2000</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">CD, 2000</p>
+        <p><b>Members</b> Rachel Carns, Radio Sloan</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Circuit Side</li>
+          <li>2-Story Girl</li>
+          <li>Blew Candy</li>
+          <li>Vaselina</li>
+          <li>Dear Diary</li>
+          <li>Eva Carriere</li>
+          <li>O Sally How’s It Feel With A Fake Hand?</li>
+          <li>Dark Sally/Conjuration Against The 7-Liars-In-Wait/Sally Iscariot/Overt</li>
+          <li>Hellfire</li>
+          <li>Mona Tinsley</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-21" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-third-sex-back-to-go/">
+        <span class="art"><img src="images/archive-chsw-21.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 21</span></span>
+        <span class="caption"><strong>The Third Sex</strong><span>Back To Go</span></span><span class="year">1999</span>
+      </a>
+      <div class="shops">
+        <a href="https://www.jealousbutcher.com/products/the-third-sex-back-to-go">Jealous Butcher</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">CD, 1999</p>
+        <p><b>Members</b> Peyton, Shari, and Trish</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Maul 10.09.97</li>
+          <li>More Than Your Friends</li>
+          <li>Wonderful Life</li>
+          <li>At Least I Got Some Cool Clothes</li>
+          <li>Shiny Thing</li>
+          <li>Projected Arrival</li>
+          <li>Second Place</li>
+          <li>Can’t Save Your Sorbet</li>
+          <li>Lights Out</li>
+          <li>Break Me Up</li>
+          <li>I Spy</li>
+          <li>Metal Skin</li>
+          <li>Go Away</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-22" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/no-2-no-memory/">
+        <span class="art"><img src="images/archive-chsw-22.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 22</span></span>
+        <span class="caption"><strong>No. 2</strong><span>No Memory</span></span><span class="year">1999</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">CD, 1999</p>
+        <p><b>Members</b> Neil Gust, Gilly Ann Hanner, Paul Pulvirenti</p>
+        <p>Album features Sam Coomes on bass on “Never Felt Better” and “Nobody’s Satisfied” and he sang backup on “So Long.” Elliott Smith sang backup on “Critical Mass” and “So Long.” Tony Lash played electric piano on “Never Felt Better.” Joanna Bolme and Stef Darensbourg clapped hands on “Critical Mass.”</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Critical Mass</li>
+          <li>Never Felt Better</li>
+          <li>Move It Along</li>
+          <li>So Long</li>
+          <li>Just Answer The Man</li>
+          <li>Pop In C</li>
+          <li>Practicing Your Moves</li>
+          <li>Pop In A Minor</li>
+          <li>Nobody’s Satisfied</li>
+          <li>Parting Kiss</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-23" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/tracy-the-plastics-musclers-guide-to-videonics/">
+        <span class="art"><img src="images/archive-chsw-23.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 23</span></span>
+        <span class="caption"><strong>Tracy + The Plastics</strong><span>Muscler&#x27;s Guide to Videonics</span></span><span class="year">2001</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">CD, 2001</p>
+        <p><b>Members</b> Wynne Greenwood</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>City</li>
+          <li>OOO!</li>
+          <li>Arcade Suicide</li>
+          <li>Bury The Hair</li>
+          <li>Untitled</li>
+          <li>At The Gold + Diamond Center</li>
+          <li>(We Met The) Queerion</li>
+          <li>Dio</li>
+          <li>Ain’t Never Gonna Die</li>
+          <li>Flim</li>
+          <li>Bear (Attacking)</li>
+          <li>The Myth Of The Front</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-25" data-formats="cd vinyl">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/the-infinite-xs-the-infinite-xs/">
+        <span class="art"><img src="images/archive-chsw-25.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 25</span></span>
+        <span class="caption"><strong>The Infinite Xs</strong><span>The Infinite Xs</span></span><span class="year">2002</span>
+      </a>
+      <div class="shops">
+        <a href="https://www.jealousbutcher.com/products/infinite-xs">Jealous Butcher</a>
+      </div>
+      <div class="notes" hidden>
+        <p class="format">LP/CD, 2002</p>
+        <p><b>Members</b> Jody Bleyle, Tamala Poljak, Whitney Skillkorn, Scotty Walsh</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Welcome To The Show</li>
+          <li>Chosen One</li>
+          <li>What I Believe</li>
+          <li>Joanna</li>
+          <li>Bittersweet</li>
+          <li>The Body’s Beat</li>
+          <li>Shoot ‘em In The Foot</li>
+          <li>A Thousand Ways</li>
+          <li>No One Else</li>
+          <li>A Funny Place To Start To Cry</li>
+          <li>17</li>
+          <li>Brand New Reconnection</li>
+        </ol>
+      </div>
+    </article>
+    <article data-release="chsw-26" data-formats="cd">
+      <a class="tile" href="https://web.archive.org/web/20140109004155/http://chainsawrecords.com/tracy-the-plastics-forever-sucks-ep/">
+        <span class="art"><img src="images/archive-chsw-26.jpg" width="640" height="480" alt="" loading="lazy"><span class="number">CHSW 26</span></span>
+        <span class="caption"><strong>Tracy + The Plastics</strong><span>Forever Sucks EP</span></span><span class="year">2002</span>
+      </a>
+      <div class="notes" hidden>
+        <p class="format">CD, 2002</p>
+        <p><b>Members</b> Wynne Greenwood</p>
+        <h3>Tracks</h3>
+        <ol>
+          <li>Best Of The 70s, 80s And 90s</li>
+          <li>Dog</li>
+          <li>Hey Rubella</li>
+          <li>Destroyer</li>
+          <li>My Friends End Parties</li>
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="about">
+  <h2>About Chainsaw</h2>
+  <p>Chainsaw started as a zine by me and then became a record label. I’m so lucky to have been part of all of it.</p>
+  <blockquote><p>“The bands that are on Chainsaw are bands that I love. That usually ends up meaning they are totally girl and queer positive if not a girl or queer themselves.”</p><p>— Donna, from the OG Chainsaw site</p></blockquote>
+  <a href="https://web.archive.org/web/19961219073437/http://chainsaw.com/">Visit the 1996 site</a>
+</section>
+</main>
+<footer class="wrap">
+  <span>Chainsaw Records &nbsp;·&nbsp; Portland, Oregon</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<dialog aria-labelledby="detail-title">
+  <div class="bar">
+    <button id="prev" aria-label="Previous entry"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+    <button id="next" aria-label="Next entry"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+    <span id="detail-number"></span>
+    <button id="close" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="detail">
+    <div>
+      <div id="cover"></div>
+      <div class="actions">
+        <button id="copy">Copy link</button>
+        <a id="original">Original page</a>
+      </div>
+      <span id="feedback" role="status"></span>
+      <input id="url" readonly aria-label="Link to copy" hidden>
+    </div>
+    <div>
+      <h2 id="detail-title" aria-live="polite"></h2>
+      <div id="description"></div>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
